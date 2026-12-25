@@ -324,9 +324,50 @@ MILESTONES_DA: Final[dict[str, tuple[str, tuple[str, ...]]]] = {
 }
 
 
+# French names and search words, by milestone key.
+MILESTONES_FR: Final[dict[str, tuple[str, tuple[str, ...]]]] = {
+    "head_up_tummy": ("Relève la tête sur le ventre", ("tête", "lever la tête", "temps sur le ventre", "nuque", "cou",)),
+    "head_steady": ("Tient sa tête droite dans les bras", ("tenue de tête", "nuque", "cou", "tient sa tête",)),
+    "pushes_up": ("Se redresse sur les avant-bras sur le ventre", ("se redresse", "avant-bras", "temps sur le ventre", "pompes",)),
+    "rolls_tummy_to_back": ("Se retourne du ventre sur le dos", ("retourne", "retournement", "roule", "rouler",)),
+    "rolls_back_to_tummy": ("Se retourne du dos sur le ventre", ("retourne", "retournement", "roule", "rouler",)),
+    "sits_without_support": ("Tient assis sans appui", ("assis", "assise", "s’asseoir", "tient assis",)),
+    "crawls": ("Marche à quatre pattes", ("quatre pattes", "ramper", "rampe",)),
+    "pulls_to_stand": ("Se met debout en s’agrippant", ("debout", "se lève", "se hisse",)),
+    "cruises": ("Marche en se tenant aux meubles", ("meubles", "cabotage", "marche avec appui",)),
+    "pincer_grasp": ("Attrape entre le pouce et l’index", ("pince", "attraper", "saisir", "doigts",)),
+    "first_steps": ("Premiers pas sans aide", ("marche", "marcher", "pas", "premier pas",)),
+    "walks": ("Marche sans se tenir", ("marche", "marcher", "marche seul",)),
+    "coos": ("Gazouille (« aaah », « ooo »)", ("gazouillis", "gazouiller", "areu", "sons", "voyelles",)),
+    "laughs": ("Rit", ("rire", "rigole", "éclats de rire",)),
+    "babbles": ("Babille (« mamama », « bababa »)", ("babillage", "babiller", "mama", "papa", "syllabes",)),
+    "responds_to_name": ("Se retourne à l’appel de son prénom", ("prénom", "nom", "réagit", "regarde",)),
+    "waves": ("Fait au revoir de la main", ("coucou", "au revoir", "salut", "signe",)),
+    "first_word": ("Premier mot (« maman », « papa »…)", ("mot", "parle", "parler", "dit", "maman", "papa",)),
+    "points": ("Montre du doigt", ("pointer", "pointe", "montrer", "doigt",)),
+    "three_words": ("Dit au moins trois mots", ("mots", "vocabulaire", "parle", "parler",)),
+    "two_word_phrases": ("Associe deux mots", ("phrase", "deux mots", "parle", "parler",)),
+    "first_smile": ("Premier sourire social", ("sourire", "sourit",)),
+    "knows_familiar_people": ("Reconnaît les personnes familières", ("reconnaît", "visages familiers", "étranger",)),
+    "plays_peekaboo": ("Joue à coucou-caché", ("coucou caché", "cache-cache",)),
+    "pat_a_cake": ("Tape dans ses mains", ("applaudir", "applaudit", "bravo", "taper des mains",)),
+    "first_solid_food": ("Premier aliment solide", ("diversification", "solide", "purée", "compote", "manger", "premier repas",)),
+    "first_tooth": ("Première dent", ("dent", "dents", "poussée dentaire",)),
+    "drinks_from_cup": ("Boit au verre (avec de l’aide)", ("verre", "tasse", "boire", "boit",)),
+    "feeds_self": ("Mange seul avec les doigts", ("mange seul", "manger avec les doigts", "autonomie",)),
+    "sleeps_through_night": ("Fait ses nuits", ("sommeil", "dort", "nuit", "nuit complète",)),
+    "first_haircut": ("Première coupe de cheveux", ("coupe", "cheveux", "coiffeur",)),
+}
+
+
 # The same for every snapshot, so built once.
+_NAMES: Final = {"da": MILESTONES_DA, "fr": MILESTONES_FR}
 _TRANSLATIONS: Final[dict[str, dict[str, dict[str, object]]]] = {
-    key: {"da": {"name": name, "tags": list(tags)}} for key, (name, tags) in MILESTONES_DA.items()
+    key: {
+        code: {"name": names[key][0], "tags": list(names[key][1])}
+        for code, names in _NAMES.items()
+    }
+    for key in MILESTONES_DA
 }
 
 
@@ -338,6 +379,6 @@ def milestone_translations(key: str) -> dict[str, dict[str, object]]:
 def localized_milestone_name(key: str, fallback: str, language: str | None) -> str:
     """Return a built-in milestone's name in a language, or ``fallback``."""
     code = (language or "").lower().replace("_", "-").split("-")[0]
-    if code == "da" and key in MILESTONES_DA:
-        return MILESTONES_DA[key][0]
+    if key in _NAMES.get(code, {}):
+        return _NAMES[code][key][0]
     return fallback
