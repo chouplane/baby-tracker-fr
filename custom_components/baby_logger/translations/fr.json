@@ -1,0 +1,804 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ajouter un bébé",
+        "description": "Chaque bébé ajouté dispose de son propre appareil, de ses capteurs, de ses boutons et de son calendrier de sommeil.",
+        "data": {
+          "name": "Prénom",
+          "birth_date": "Date de naissance"
+        },
+        "data_description": {
+          "name": "Le prénom du bébé, utilisé pour les noms de l’appareil et des entités.",
+          "birth_date": "Facultatif. Permet d’afficher l’âge du bébé sur la courbe de croissance et les étapes."
+        }
+      },
+      "reconfigure": {
+        "title": "Modifier le bébé",
+        "data": {
+          "name": "Prénom",
+          "birth_date": "Date de naissance"
+        },
+        "data_description": {
+          "name": "Le prénom du bébé, utilisé pour les noms de l’appareil et des entités.",
+          "birth_date": "Facultatif. Permet d’afficher l’âge du bébé sur la courbe de croissance et les étapes."
+        }
+      }
+    },
+    "error": {
+      "name_required": "Veuillez saisir un prénom.",
+      "name_taken": "Un autre bébé porte déjà ce prénom."
+    },
+    "abort": {
+      "reconfigure_successful": "Le bébé a été mis à jour."
+    }
+  },
+  "entity": {
+    "button": {
+      "diaper_wet": {
+        "name": "Couche mouillée"
+      },
+      "diaper_dirty": {
+        "name": "Couche souillée"
+      },
+      "diaper_both": {
+        "name": "Couche mouillée et souillée"
+      },
+      "feed_left": {
+        "name": "Tétée à gauche"
+      },
+      "feed_right": {
+        "name": "Tétée à droite"
+      },
+      "feed_bottle": {
+        "name": "Biberon"
+      },
+      "undo": {
+        "name": "Annuler la dernière action"
+      }
+    },
+    "calendar": {
+      "sleep": {
+        "name": "Sommeil"
+      }
+    },
+    "number": {
+      "feeding_merge_window": {
+        "name": "Délai pour un même repas"
+      }
+    },
+    "sensor": {
+      "last_diaper": {
+        "name": "Dernière couche",
+        "state_attributes": {
+          "type": {
+            "name": "Type",
+            "state": {
+              "wet": "Mouillée",
+              "dirty": "Souillée",
+              "both": "Mouillée et souillée"
+            }
+          }
+        }
+      },
+      "last_diaper_type": {
+        "name": "Type de la dernière couche",
+        "state": {
+          "wet": "Mouillée",
+          "dirty": "Souillée",
+          "both": "Mouillée et souillée"
+        }
+      },
+      "diapers_today": {
+        "name": "Couches aujourd’hui",
+        "unit_of_measurement": "couches",
+        "state_attributes": {
+          "wet": {
+            "name": "Mouillées"
+          },
+          "dirty": {
+            "name": "Souillées"
+          },
+          "both": {
+            "name": "Mouillées et souillées"
+          }
+        }
+      },
+      "last_feeding": {
+        "name": "Dernier repas",
+        "state_attributes": {
+          "side": {
+            "name": "Côté",
+            "state": {
+              "left": "Gauche",
+              "right": "Droite",
+              "bottle": "Biberon"
+            }
+          },
+          "amount_ml": {
+            "name": "Quantité (ml)"
+          },
+          "sides": {
+            "name": "Côtés"
+          },
+          "last_switch": {
+            "name": "Dernier changement de côté"
+          }
+        }
+      },
+      "last_feeding_side": {
+        "name": "Côté du dernier repas",
+        "state": {
+          "left": "Gauche",
+          "right": "Droite",
+          "bottle": "Biberon"
+        }
+      },
+      "next_feeding_side": {
+        "name": "Côté du prochain repas",
+        "state": {
+          "left": "Gauche",
+          "right": "Droite"
+        }
+      },
+      "feedings_today": {
+        "name": "Repas aujourd’hui",
+        "unit_of_measurement": "repas",
+        "state_attributes": {
+          "left": {
+            "name": "Gauche"
+          },
+          "right": {
+            "name": "Droite"
+          },
+          "bottle": {
+            "name": "Biberon"
+          }
+        }
+      },
+      "bottle_today": {
+        "name": "Biberons aujourd’hui"
+      },
+      "sleep_today": {
+        "name": "Sommeil aujourd’hui"
+      },
+      "last_night_sleep": {
+        "name": "Sommeil de la nuit dernière",
+        "state_attributes": {
+          "awake": {
+            "name": "Éveil (h)"
+          },
+          "wakes": {
+            "name": "Réveils"
+          },
+          "from": {
+            "name": "De"
+          },
+          "to": {
+            "name": "À"
+          },
+          "avg_asleep": {
+            "name": "Sommeil moyen (h)"
+          },
+          "avg_awake": {
+            "name": "Éveil moyen (h)"
+          },
+          "avg_wakes": {
+            "name": "Nombre moyen de réveils"
+          },
+          "nights": {
+            "name": "Nuits"
+          }
+        }
+      },
+      "daytime_sleep": {
+        "name": "Sommeil en journée",
+        "state_attributes": {
+          "awake": {
+            "name": "Éveil (h)"
+          },
+          "naps": {
+            "name": "Siestes"
+          },
+          "from": {
+            "name": "De"
+          },
+          "to": {
+            "name": "À"
+          },
+          "done": {
+            "name": "Terminé"
+          },
+          "avg_asleep": {
+            "name": "Sommeil moyen (h)"
+          },
+          "avg_awake": {
+            "name": "Éveil moyen (h)"
+          },
+          "avg_naps": {
+            "name": "Nombre moyen de siestes"
+          },
+          "days": {
+            "name": "Jours"
+          }
+        }
+      },
+      "last_woke_up": {
+        "name": "Dernier réveil"
+      },
+      "weight": {
+        "name": "Poids",
+        "state_attributes": {
+          "measured": {
+            "name": "Mesuré le"
+          }
+        }
+      },
+      "length": {
+        "name": "Taille",
+        "state_attributes": {
+          "measured": {
+            "name": "Mesurée le"
+          }
+        }
+      },
+      "next_dose": {
+        "name": "Prochaine dose",
+        "state_attributes": {
+          "treatment": {
+            "name": "Traitement"
+          },
+          "treatment_id": {
+            "name": "ID du traitement"
+          },
+          "last_dose": {
+            "name": "Dernière dose"
+          },
+          "treatments": {
+            "name": "Traitements"
+          }
+        }
+      },
+      "temperature": {
+        "name": "Température",
+        "state_attributes": {
+          "measured": {
+            "name": "Mesurée le"
+          }
+        }
+      }
+    },
+    "switch": {
+      "sleeping": {
+        "name": "Dort",
+        "state_attributes": {
+          "since": {
+            "name": "Depuis"
+          }
+        }
+      }
+    },
+    "time": {
+      "night_start": {
+        "name": "Début de la nuit"
+      },
+      "night_end": {
+        "name": "Fin de la nuit"
+      }
+    }
+  },
+  "exceptions": {
+    "entry_not_found": {
+      "message": "Aucun bébé trouvé avec l’ID d’entrée de configuration {entry_id}."
+    },
+    "entry_not_loaded": {
+      "message": "{name} n’est pas chargé."
+    },
+    "event_not_found": {
+      "message": "Aucune saisie trouvée avec l’ID {event_id}."
+    },
+    "invalid_diaper_type": {
+      "message": "Type de couche inconnu : {type}."
+    },
+    "invalid_side": {
+      "message": "Côté d’allaitement inconnu : {side}."
+    },
+    "nothing_to_undo": {
+      "message": "Rien à annuler (le délai d’annulation est de 30 secondes)."
+    },
+    "already_sleeping": {
+      "message": "Le bébé est déjà indiqué comme endormi."
+    },
+    "not_sleeping": {
+      "message": "Le bébé n’est pas indiqué comme endormi."
+    },
+    "end_before_start": {
+      "message": "L’heure de fin doit être postérieure à l’heure de début."
+    },
+    "all_day_sleep": {
+      "message": "Un sommeil doit avoir une heure de début et de fin, pas des journées entières."
+    },
+    "night_window_empty": {
+      "message": "La nuit ne peut pas commencer et finir à la même heure."
+    },
+    "growth_empty": {
+      "message": "Saisissez un poids, une taille ou les deux."
+    },
+    "weight_out_of_range": {
+      "message": "Le poids doit être compris entre {min} et {max} kg."
+    },
+    "length_out_of_range": {
+      "message": "La taille doit être comprise entre {min} et {max} cm."
+    },
+    "milestone_not_found": {
+      "message": "Étape inconnue : {milestone}."
+    },
+    "milestone_not_custom": {
+      "message": "Seules les étapes que vous avez ajoutées peuvent être supprimées ({milestone})."
+    },
+    "milestone_name_empty": {
+      "message": "Veuillez saisir un nom pour l’étape."
+    },
+    "date_in_future": {
+      "message": "La date ne peut pas être dans le futur."
+    },
+    "time_in_future": {
+      "message": "L’heure ne peut pas être dans le futur."
+    },
+    "date_before_birth": {
+      "message": "La date ne peut pas être antérieure à la date de naissance ({birth_date})."
+    },
+    "care_text_required": {
+      "message": "Indiquez ce qui a été donné ou noté."
+    },
+    "temperature_required": {
+      "message": "Saisissez la température."
+    },
+    "temperature_out_of_range": {
+      "message": "La température doit être comprise entre {min} et {max} °C."
+    },
+    "care_type_not_found": {
+      "message": "Type de saisie inconnu : {type}."
+    },
+    "care_type_exists": {
+      "message": "Un type nommé {type} existe déjà."
+    },
+    "care_name_empty": {
+      "message": "Veuillez saisir un nom."
+    },
+    "treatment_not_found": {
+      "message": "Aucun traitement trouvé avec l’ID {treatment}."
+    },
+    "every_hours_out_of_range": {
+      "message": "L’intervalle entre deux doses doit être compris entre {min} et {max} heures."
+    },
+    "days_out_of_range": {
+      "message": "Un traitement peut durer de 1 à {max} jours."
+    }
+  },
+  "selector": {
+    "diaper_type": {
+      "options": {
+        "wet": "Mouillée",
+        "dirty": "Souillée",
+        "both": "Mouillée et souillée"
+      }
+    },
+    "feeding_side": {
+      "options": {
+        "left": "Gauche",
+        "right": "Droite",
+        "bottle": "Biberon"
+      }
+    },
+    "units": {
+      "options": {
+        "metric": "Métrique (kg, cm)",
+        "imperial": "Impérial (lb, in)"
+      }
+    },
+    "care_type": {
+      "options": {
+        "medicine": "Médicament",
+        "temperature": "Température",
+        "note": "Note"
+      }
+    },
+    "temperature_units": {
+      "options": {
+        "metric": "Celsius (°C)",
+        "imperial": "Fahrenheit (°F)"
+      }
+    }
+  },
+  "services": {
+    "log_diaper": {
+      "name": "Enregistrer une couche",
+      "description": "Enregistre un changement de couche.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Bébé",
+          "description": "Le bébé concerné."
+        },
+        "type": {
+          "name": "Type",
+          "description": "Le contenu de la couche."
+        },
+        "time": {
+          "name": "Heure",
+          "description": "Moment du changement. Maintenant par défaut."
+        }
+      }
+    },
+    "log_feeding": {
+      "name": "Enregistrer un repas",
+      "description": "Enregistre un repas. Une saisie effectuée dans le délai d’un même repas est ajoutée au repas précédent comme changement de côté.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Bébé",
+          "description": "Le bébé concerné."
+        },
+        "side": {
+          "name": "Côté",
+          "description": "Sein gauche, sein droit ou biberon."
+        },
+        "amount_ml": {
+          "name": "Quantité",
+          "description": "Quantité bue (pour les biberons)."
+        },
+        "time": {
+          "name": "Heure",
+          "description": "Moment du repas. Maintenant par défaut."
+        }
+      }
+    },
+    "start_sleep": {
+      "name": "Démarrer un sommeil",
+      "description": "Indique que le bébé s’est endormi.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Bébé",
+          "description": "Le bébé concerné."
+        },
+        "time": {
+          "name": "Heure",
+          "description": "Moment de l’endormissement. Maintenant par défaut."
+        }
+      }
+    },
+    "end_sleep": {
+      "name": "Terminer un sommeil",
+      "description": "Indique que le bébé est réveillé et enregistre le sommeil dans le calendrier.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Bébé",
+          "description": "Le bébé concerné."
+        },
+        "time": {
+          "name": "Heure",
+          "description": "Moment du réveil. Maintenant par défaut."
+        }
+      }
+    },
+    "add_sleep": {
+      "name": "Ajouter un sommeil",
+      "description": "Ajoute après coup un sommeil terminé.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Bébé",
+          "description": "Le bébé concerné."
+        },
+        "start": {
+          "name": "Début",
+          "description": "Moment de l’endormissement."
+        },
+        "end": {
+          "name": "Fin",
+          "description": "Moment du réveil."
+        }
+      }
+    },
+    "undo": {
+      "name": "Annuler la dernière action",
+      "description": "Annule la dernière action enregistrée, dans un délai de 30 secondes.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Bébé",
+          "description": "Le bébé concerné."
+        }
+      }
+    },
+    "delete_event": {
+      "name": "Supprimer une saisie",
+      "description": "Supprime une couche, un repas ou un sommeil enregistré.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Bébé",
+          "description": "Le bébé auquel appartient la saisie."
+        },
+        "event_id": {
+          "name": "ID de la saisie",
+          "description": "L’ID de la saisie (affiché dans la carte du tableau de bord)."
+        }
+      }
+    },
+    "log_growth": {
+      "name": "Enregistrer la croissance",
+      "description": "Enregistre une mesure de poids et/ou de taille.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Bébé",
+          "description": "Le bébé concerné."
+        },
+        "weight": {
+          "name": "Poids",
+          "description": "Poids en kg (métrique) ou en lb (impérial)."
+        },
+        "length": {
+          "name": "Taille",
+          "description": "Longueur ou taille en cm (métrique) ou en pouces (impérial)."
+        },
+        "units": {
+          "name": "Unités",
+          "description": "Unités du poids et de la taille. Enregistrées en métrique."
+        },
+        "date": {
+          "name": "Date",
+          "description": "Date de la mesure. Aujourd’hui par défaut."
+        },
+        "note": {
+          "name": "Note",
+          "description": "Note facultative."
+        }
+      }
+    },
+    "delete_growth": {
+      "name": "Supprimer une mesure",
+      "description": "Supprime une mesure de croissance enregistrée.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Bébé",
+          "description": "Le bébé auquel appartient la mesure."
+        },
+        "event_id": {
+          "name": "ID de la mesure",
+          "description": "L’ID de la mesure."
+        }
+      }
+    },
+    "set_milestone": {
+      "name": "Valider une étape",
+      "description": "Marque une étape comme franchie ou modifie la date à laquelle elle l’a été.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Bébé",
+          "description": "Le bébé concerné."
+        },
+        "milestone": {
+          "name": "Étape",
+          "description": "La clé de l’étape, par ex. first_steps, ou l’ID d’une étape que vous avez ajoutée."
+        },
+        "date": {
+          "name": "Date",
+          "description": "Date à laquelle l’étape a été franchie. Aujourd’hui par défaut."
+        },
+        "note": {
+          "name": "Note",
+          "description": "Note facultative. Laissez vide pour conserver la note actuelle."
+        }
+      }
+    },
+    "clear_milestone": {
+      "name": "Réinitialiser une étape",
+      "description": "Marque une étape comme non franchie.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Bébé",
+          "description": "Le bébé concerné."
+        },
+        "milestone": {
+          "name": "Étape",
+          "description": "La clé ou l’ID de l’étape."
+        }
+      }
+    },
+    "add_milestone": {
+      "name": "Ajouter une étape",
+      "description": "Ajoute une étape personnalisée, franchie à la date indiquée le cas échéant.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Bébé",
+          "description": "Le bébé concerné."
+        },
+        "name": {
+          "name": "Nom",
+          "description": "Ce que le bébé a fait, par ex. Première baignade à la piscine."
+        },
+        "date": {
+          "name": "Date",
+          "description": "Date à laquelle l’étape a été franchie. Laissez vide si elle ne l’est pas encore."
+        },
+        "note": {
+          "name": "Note",
+          "description": "Note facultative."
+        }
+      }
+    },
+    "delete_milestone": {
+      "name": "Supprimer une étape",
+      "description": "Supprime une étape que vous avez ajoutée.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Bébé",
+          "description": "Le bébé concerné."
+        },
+        "milestone": {
+          "name": "Étape",
+          "description": "L’ID de l’étape que vous avez ajoutée."
+        }
+      }
+    },
+    "log_entry": {
+      "name": "Ajouter une saisie",
+      "description": "Enregistre un médicament, une température, une note ou une saisie d’un type personnalisé.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Bébé",
+          "description": "Le bébé concerné."
+        },
+        "type": {
+          "name": "Type",
+          "description": "Médicament, température, note, ou le nom ou l’ID d’un type que vous avez ajouté."
+        },
+        "text": {
+          "name": "Texte",
+          "description": "Ce qui a été donné ou noté, par ex. Paracétamol 120 mg. Obligatoire pour les médicaments et les notes."
+        },
+        "value": {
+          "name": "Valeur",
+          "description": "La température, ou un nombre dans l’unité de votre type personnalisé (par ex. ml)."
+        },
+        "units": {
+          "name": "Unité de température",
+          "description": "L’unité de la température."
+        },
+        "time": {
+          "name": "Heure",
+          "description": "Moment de l’événement. Maintenant par défaut."
+        }
+      }
+    },
+    "add_care_type": {
+      "name": "Ajouter un type de saisie",
+      "description": "Ajoute un type de saisie personnalisé, par ex. Bain, ou Tire-lait en ml.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Bébé",
+          "description": "Le bébé concerné."
+        },
+        "name": {
+          "name": "Nom",
+          "description": "Le nom du type, par ex. Bain."
+        },
+        "emoji": {
+          "name": "Emoji",
+          "description": "Affiché dans le journal, par ex. 🛁."
+        },
+        "unit": {
+          "name": "Unité",
+          "description": "Unité facultative du nombre associé à chaque saisie, par ex. ml. Les saisies avec un nombre sont représentées par une courbe."
+        }
+      }
+    },
+    "delete_care_type": {
+      "name": "Supprimer un type de saisie",
+      "description": "Retire des choix un type que vous avez ajouté. Les saisies déjà enregistrées sont conservées.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Bébé",
+          "description": "Le bébé concerné."
+        },
+        "care_type": {
+          "name": "Type",
+          "description": "Le nom ou l’ID du type."
+        }
+      }
+    },
+    "add_treatment": {
+      "name": "Ajouter un traitement",
+      "description": "Démarre un traitement : un médicament donné à intervalle régulier, pendant quelques jours ou jusqu’à son arrêt.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Bébé",
+          "description": "Le bébé concerné."
+        },
+        "name": {
+          "name": "Médicament",
+          "description": "Par ex. Paracétamol."
+        },
+        "dose": {
+          "name": "Dose",
+          "description": "Par ex. 120 mg."
+        },
+        "every_hours": {
+          "name": "Toutes les",
+          "description": "Nombre d’heures entre deux doses. Laissez vide pour un médicament donné au besoin."
+        },
+        "days": {
+          "name": "Jours",
+          "description": "Durée en jours. Laissez vide pour le donner jusqu’à l’arrêt."
+        },
+        "start": {
+          "name": "Début",
+          "description": "Début du traitement. Maintenant par défaut."
+        }
+      }
+    },
+    "give_dose": {
+      "name": "Donner une dose",
+      "description": "Enregistre une dose d’un traitement.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Bébé",
+          "description": "Le bébé concerné."
+        },
+        "treatment_id": {
+          "name": "Traitement",
+          "description": "L’ID du traitement."
+        },
+        "time": {
+          "name": "Heure",
+          "description": "Moment de la prise. Maintenant par défaut."
+        }
+      }
+    },
+    "stop_treatment": {
+      "name": "Arrêter un traitement",
+      "description": "Met fin à un traitement immédiatement.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Bébé",
+          "description": "Le bébé concerné."
+        },
+        "treatment_id": {
+          "name": "Traitement",
+          "description": "L’ID du traitement."
+        }
+      }
+    },
+    "update_treatment": {
+      "name": "Modifier un traitement",
+      "description": "Modifie un traitement. Les champs non renseignés restent inchangés. Les doses déjà données conservent leur texte.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Bébé",
+          "description": "Le bébé concerné."
+        },
+        "treatment_id": {
+          "name": "Traitement",
+          "description": "L’ID du traitement."
+        },
+        "name": {
+          "name": "Médicament",
+          "description": "Par ex. Paracétamol."
+        },
+        "dose": {
+          "name": "Dose",
+          "description": "Par ex. 120 mg. Un champ vide supprime la dose."
+        },
+        "every_hours": {
+          "name": "Toutes les",
+          "description": "Nombre d’heures entre deux doses. 0 pour un médicament donné au besoin."
+        },
+        "days": {
+          "name": "Jours",
+          "description": "Durée en jours à partir du début. 0 pour le donner jusqu’à l’arrêt."
+        },
+        "start": {
+          "name": "Début",
+          "description": "Début du traitement. Si la durée n’est pas renseignée, un nouveau début conserve la durée du traitement."
+        }
+      }
+    }
+  }
+}
